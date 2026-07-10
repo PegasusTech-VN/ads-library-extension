@@ -1,0 +1,232 @@
+#ale-panel-root {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483646;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 13px;
+  color: #1c1e21;
+}
+
+#ale-panel-root .ale-panel {
+  width: 340px;
+  max-height: calc(100vh - 32px);
+  background: #fff;
+  border: 1px solid #dddfe2;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#ale-panel-root .ale-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, #1877f2, #0e5fc7);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+#ale-panel-root .ale-header button {
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+#ale-panel-root .ale-body {
+  padding: 12px;
+  overflow-y: auto;
+}
+
+#ale-panel-root.ale-collapsed .ale-body {
+  display: none;
+}
+
+#ale-panel-root .ale-stat {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+#ale-panel-root .ale-status {
+  margin: 8px 0 10px;
+  color: #65676b;
+  font-size: 12px;
+  line-height: 1.4;
+  min-height: 34px;
+}
+
+#ale-panel-root .ale-batch {
+  margin: 0 0 10px;
+  border: 1px solid #e4e6eb;
+  border-radius: 8px;
+  background: #f7f8fa;
+}
+
+#ale-panel-root .ale-batch summary {
+  cursor: pointer;
+  padding: 8px 10px;
+  font-weight: 600;
+  font-size: 12px;
+  list-style-position: inside;
+}
+
+#ale-panel-root .ale-batch-body {
+  padding: 0 10px 10px;
+}
+
+#ale-panel-root .ale-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: #65676b;
+}
+
+#ale-panel-root .ale-field-inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#ale-panel-root .ale-field-inline input {
+  width: 88px;
+}
+
+#ale-panel-root .ale-field select,
+#ale-panel-root .ale-field input,
+#ale-panel-root .ale-field textarea {
+  border: 1px solid #ccd0d5;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: #050505;
+  background: #fff;
+  font-family: inherit;
+}
+
+#ale-panel-root .ale-field textarea {
+  resize: vertical;
+  min-height: 72px;
+  line-height: 1.35;
+}
+
+#ale-panel-root .ale-hint {
+  margin: 0 0 8px;
+  font-size: 10px;
+  color: #8a8d91;
+  line-height: 1.35;
+}
+
+#ale-panel-root .ale-hint code {
+  background: #e4e6eb;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+#ale-panel-root .ale-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: #65676b;
+  cursor: pointer;
+}
+
+#ale-panel-root .ale-batch-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+#ale-panel-root .ale-batch-actions button {
+  border: 1px solid #ccd0d5;
+  background: #f0f2f5;
+  color: #050505;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#ale-panel-root .ale-batch-actions .ale-primary {
+  background: #1877f2;
+  border-color: #1877f2;
+  color: #fff;
+}
+
+#ale-panel-root .ale-batch-actions .ale-muted {
+  background: #fff;
+}
+
+#ale-panel-root .ale-batch-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#ale-panel-root .ale-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+#ale-panel-root .ale-actions button {
+  border: 1px solid #ccd0d5;
+  background: #f0f2f5;
+  color: #050505;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#ale-panel-root .ale-actions button:hover:not(:disabled) {
+  background: #e4e6eb;
+}
+
+#ale-panel-root .ale-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#ale-panel-root .ale-actions .ale-primary {
+  grid-column: 1 / -1;
+  background: #1877f2;
+  border-color: #1877f2;
+  color: #fff;
+}
+
+#ale-panel-root .ale-actions .ale-primary:hover:not(:disabled) {
+  background: #166fe5;
+}
+
+#ale-panel-root .ale-actions .ale-primary.ale-active {
+  background: #c92a2a;
+  border-color: #c92a2a;
+}
+
+#ale-panel-root .ale-actions .ale-muted {
+  grid-column: 1 / -1;
+  background: #fff;
+}
+
+#ale-panel-root .ale-note {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: #8a8d91;
+  line-height: 1.35;
+}

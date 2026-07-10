@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ads Library Exporter</title>
+    <style>
+      body {
+        width: 280px;
+        margin: 0;
+        padding: 14px;
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+        color: #1c1e21;
+      }
+      h1 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 10px;
+        color: #65676b;
+        line-height: 1.45;
+      }
+      .count {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1877f2;
+      }
+      ol {
+        margin: 0;
+        padding-left: 18px;
+      }
+      li {
+        margin-bottom: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Meta Ads Library Exporter</h1>
+    <p>Đã thu thập: <span class="count" id="count">0</span> quảng cáo</p>
+    <ol>
+      <li>Mở <a href="https://www.facebook.com/ads/library/" target="_blank">Ads Library</a></li>
+      <li>Tìm kiếm từ khóa / lọc quốc gia</li>
+      <li>Dùng panel góc phải để thu thập & xuất</li>
+    </ol>
+    <script src="popup.js"></script>
+  </body>
+</html>

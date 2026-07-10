@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Meta Ads Library Exporter",
+  "version": "1.2.0",
+  "description": "Thu thập và xuất dữ liệu quảng cáo từ Facebook Ads Library bằng session đăng nhập hiện tại.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.facebook.com/*", "http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.facebook.com/ads/library/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.facebook.com/ads/library/*"],
+      "js": ["content.js"],
+      "css": ["panel.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["https://www.facebook.com/*"]
+    }
+  ],
+  "action": {
+    "default_title": "Ads Library Exporter",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
