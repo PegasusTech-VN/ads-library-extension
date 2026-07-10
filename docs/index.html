@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meta Ads Library Exporter — PegasusTech</title>
+    <meta
+      name="description"
+      content="Chrome extension thu thập và xuất quảng cáo từ Facebook Ads Library. Hỗ trợ nhiều keyword, fanpage, CSV/JSON."
+    />
+    <link rel="icon" href="icon48.png" />
+    <style>
+      :root {
+        --bg: #0b1020;
+        --surface: #121a2f;
+        --surface-2: #1a2440;
+        --text: #eef2ff;
+        --muted: #9aa8c7;
+        --accent: #3b82f6;
+        --accent-2: #60a5fa;
+        --ok: #34d399;
+        --border: rgba(255, 255, 255, 0.08);
+        --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: radial-gradient(1200px 600px at 10% -10%, #1d4ed8 0%, transparent 55%),
+          radial-gradient(900px 500px at 90% 0%, #7c3aed 0%, transparent 50%),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      a {
+        color: var(--accent-2);
+      }
+
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 48px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand img {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+      }
+
+      .brand span {
+        font-weight: 700;
+        font-size: 15px;
+      }
+
+      .badge {
+        font-size: 12px;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 28px;
+        align-items: start;
+      }
+
+      @media (max-width: 800px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      h1 {
+        font-size: clamp(28px, 5vw, 42px);
+        line-height: 1.15;
+        margin: 0 0 14px;
+        letter-spacing: -0.02em;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 17px;
+        margin: 0 0 24px;
+        max-width: 56ch;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: #fff;
+        box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: var(--border);
+        color: var(--text);
+      }
+
+      .note {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .card h2 {
+        margin: 0 0 12px;
+        font-size: 16px;
+      }
+
+      .steps {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      .steps li {
+        margin-bottom: 10px;
+        color: var(--muted);
+      }
+
+      .steps strong {
+        color: var(--text);
+      }
+
+      code,
+      pre {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+      }
+
+      pre {
+        background: #0a0f1c;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px;
+        overflow-x: auto;
+        color: #c7d2fe;
+        margin: 0;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin: 40px 0;
+      }
+
+      @media (max-width: 800px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .feature {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+      }
+
+      .feature h3 {
+        margin: 0 0 8px;
+        font-size: 15px;
+      }
+
+      .feature p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      section {
+        margin-top: 40px;
+      }
+
+      section h2 {
+        font-size: 22px;
+        margin: 0 0 14px;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      @media (max-width: 700px) {
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .pill {
+        display: inline-block;
+        background: rgba(52, 211, 153, 0.12);
+        color: var(--ok);
+        border: 1px solid rgba(52, 211, 153, 0.25);
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      footer {
+        margin-top: 48px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <img src="icon48.png" alt="Extension icon" />
+          <span>Meta Ads Library Exporter</span>
+        </div>
+        <div class="badge">v1.2.0 · Chrome MV3</div>
+      </header>
+
+      <div class="hero">
+        <div>
+          <div class="pill">Miễn phí · Mã nguồn mở</div>
+          <h1>Thu thập quảng cáo Facebook Ads Library và xuất CSV/JSON</h1>
+          <p class="lead">
+            Extension Chrome dùng session Facebook đang đăng nhập — lấy được quảng cáo thương mại
+            tại Việt Nam mà Graph API chính thức không hỗ trợ. Hỗ trợ nhiều keyword, danh sách
+            fanpage, và giới hạn số ads từng mục tiêu.
+          </p>
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/PegasusTech-VN/ads-library-extension/archive/refs/heads/main.zip"
+            >
+              Tải ZIP extension
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/PegasusTech-VN/ads-library-extension"
+              target="_blank"
+              rel="noopener"
+            >
+              Xem trên GitHub
+            </a>
+          </div>
+          <p class="note">
+            Extension chạy local trên trình duyệt — không gửi cookie Facebook ra server bên thứ ba.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Cài đặt nhanh (3 phút)</h2>
+          <ol class="steps">
+            <li><strong>Tải ZIP</strong> hoặc clone repo GitHub</li>
+            <li>Giải nén → mở <code>chrome://extensions/</code></li>
+            <li>Bật <strong>Developer mode</strong></li>
+            <li><strong>Load unpacked</strong> → chọn thư mục extension</li>
+            <li>Mở <a href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener">Ads Library</a> và dùng panel góc phải</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="feature">
+          <h3>Tự cuộn & thu thập</h3>
+          <p>Intercept GraphQL nội bộ khi cuộn trang, gom quảng cáo tự động.</p>
+        </div>
+        <div class="feature">
+          <h3>Hàng loạt keyword / fanpage</h3>
+          <p>Nhập danh sách, đặt giới hạn ads từng mục — extension tự chuyển trang.</p>
+        </div>
+        <div class="feature">
+          <h3>Tiêu đề link đích</h3>
+          <p>Fetch <code>og:title</code> từ landing page để phân tích sâu hơn.</p>
+        </div>
+      </div>
+
+      <section>
+        <h2>Clone bằng Git</h2>
+        <pre>git clone https://github.com/PegasusTech-VN/ads-library-extension.git
+cd ads-library-extension
+# Chrome → Extensions → Load unpacked → chọn thư mục này</pre>
+      </section>
+
+      <section>
+        <h2>Thu thập hàng loạt</h2>
+        <div class="two-col">
+          <div class="card">
+            <h2>Nhiều từ khóa</h2>
+            <pre>spa
+massage quận 1:40
+skincare|100</pre>
+          </div>
+          <div class="card">
+            <h2>Danh sách fanpage</h2>
+            <pre>104129165866492
+https://www.facebook.com/PageName/
+Tên Fanpage:80</pre>
+          </div>
+        </div>
+        <p class="note" style="margin-top: 12px">
+          Cú pháp giới hạn: <code>keyword:50</code> hoặc <code>keyword|50</code>. Đặt <code>0</code> = không giới hạn.
+        </p>
+      </section>
+
+      <section>
+        <h2>Cột dữ liệu xuất</h2>
+        <p class="lead" style="font-size: 15px; margin-bottom: 0">
+          <code>ad_archive_id</code>, <code>page_name</code>, <code>body_text</code>,
+          <code>start_date</code>, <code>cta_text</code>, <code>link_url</code>,
+          <code>destination_title</code>, <code>search_source</code>, … — xuất CSV hoặc JSON từ panel.
+        </p>
+      </section>
+
+      <footer>
+        <p>
+          Bởi <strong>PegasusTech</strong> · Dùng cho phân tích cạnh tranh / nghiên cứu, tuân thủ
+          <a href="https://www.facebook.com/terms.php" target="_blank" rel="noopener">Điều khoản Meta</a>.
+        </p>
+        <p>
+          Repo:
+          <a href="https://github.com/PegasusTech-VN/ads-library-extension" target="_blank" rel="noopener"
+            >github.com/PegasusTech-VN/ads-library-extension</a
+          >
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
